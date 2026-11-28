@@ -14,6 +14,8 @@
 kumu 追加 github.com/suru-lang/template
 ```
 
+する 本体は 0.13.0 以上が要ります(要素が1つのリストを `だけ` で書くため)。
+
 ## 使い方
 
 ```
@@ -217,7 +219,7 @@ kumu 文書                                                            # docs/ap
 pip install -r docs/requirements.txt && sphinx-build docs docs/_build   # docs/_build に HTML
 ```
 
-`docs/` と `.readthedocs.yaml` は `kumu 文書 --雛形`(する 0.11.0 以上)で書きました。Read the Docs はビルドのたびに kumu 0.11.0 を取ってきて `kumu 文書 --出力 docs/api` を動かしてから Sphinx を動かすので、作ったページはコミットしません。エディタのホバーにも同じ説明が出ます。
+`docs/` と `.readthedocs.yaml` は `kumu 文書 --雛形`(する 0.11.0 以上)で書きました。Read the Docs はビルドのたびに kumu 0.13.0 を取ってきて `kumu 文書 --出力 docs/api` を動かしてから Sphinx を動かすので、作ったページはコミットしません。エディタのホバーにも同じ説明が出ます。
 
 ## 試験
 
