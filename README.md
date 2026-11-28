@@ -14,6 +14,8 @@ In a [kumu](https://github.com/suru-lang/suru#building-projects-kumu) project:
 kumu 追加 github.com/suru-lang/template
 ```
 
+Suru 0.13.0 or later is needed (lists of one are written with `だけ`).
+
 ## Usage
 
 ```
@@ -217,7 +219,7 @@ kumu 文書                                                            # writes 
 pip install -r docs/requirements.txt && sphinx-build docs docs/_build   # HTML in docs/_build
 ```
 
-`docs/` and `.readthedocs.yaml` were written by `kumu 文書 --雛形` (Suru 0.11.0 or later). On every build, Read the Docs downloads kumu 0.11.0, runs `kumu 文書 --出力 docs/api` and then Sphinx, so the generated pages are not committed. The editor hover shows the same descriptions.
+`docs/` and `.readthedocs.yaml` were written by `kumu 文書 --雛形` (Suru 0.11.0 or later). On every build, Read the Docs downloads kumu 0.13.0, runs `kumu 文書 --出力 docs/api` and then Sphinx, so the generated pages are not committed. The editor hover shows the same descriptions.
 
 ## Tests
 
