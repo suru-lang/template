@@ -14,7 +14,7 @@ In a [kumu](https://github.com/suru-lang/suru#building-projects-kumu) project:
 kumu 追加 github.com/suru-lang/template
 ```
 
-Suru 0.13.0 or later is needed (lists of one are written with `だけ`).
+Suru 0.13.0 or later is needed (lists of one are written with `だけ`). Version 0.3.0 and later load 「十進」, so they need the version of Suru after 0.14.0.
 
 ## Usage
 
@@ -209,6 +209,8 @@ xs を 二倍濾過する とは
 33. **Template names from values.** `継承する`, `挿入する` and `取り込む` (and `extends`, `include`, `import`) take an expression, like `{% 頁型 を 継承する %}` or `{% 「部品/」 + 種類 + 「.html」 を 挿入する %}`; it must give a string. Names set with `とは` and macros at the top level before `継承する` can be used in its name. With files, `雛形設定読込描画する` reads the names written as strings first; when a name from a value is not read yet, it reads that file and renders again, so only the files used are read.
 
 34. **Text is read in pieces, not one character at a time.** The template is split at each `{`, and the text between is kept whole; only the commands are read character by character. Large templates use little memory: 125 KB of text renders with about 60 MB, where it ran out of memory before. `例/大きさ.suru` renders a template of about 58,000 characters with 900 commands in about 5 seconds with `suru`, 2 of them for starting.
+
+35. **Decimals keep their digits.** A `JSON十進` value (from `JSON十進解析する`, or a `十進` field of 「十進」 made into JSON) is written with its digits, so `{{ 単価 }}` writes 「1234.50」 and an amount of 18 digits is not rounded. `+`, `-`, `*` and comparisons of two decimals, or of a decimal and a number, are exact (the number becomes a decimal with its shortest digits, so `{{ 単価 * 数量 }}` is 「3703.50」); `/` and `%` give a number. `=` and `≠` compare values, so 1234.50 equals 1234.5. `四捨五入する` (`round`) keeps a decimal, `桁区切する` writes all its digits, and a decimal is false only when it is zero. `数値にする` and `整数にする` make it a number.
 
 ## API documentation
 
